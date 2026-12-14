@@ -1,0 +1,22 @@
+# Node / React
+node_modules/
+frontend/dist/
+frontend/.env*.local
+
+# Java / Maven
+backend/**/target/
+*.class
+*.jar
+!.mvn/wrapper/*.jar
+
+# Secrets and local config
+.env
+*.env
+credentials.json
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
