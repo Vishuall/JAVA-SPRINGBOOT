@@ -1,0 +1,71 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1d2730;
+  background: #f4f6f8;
+}
+
+body { margin: 0; }
+
+main { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+main.narrow { max-width: 420px; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.75rem 1.5rem;
+  background: #0b5e3c;
+  color: #fff;
+}
+.topbar a { color: #d6f5e6; text-decoration: none; }
+.topbar a.active { color: #fff; font-weight: 600; text-decoration: underline; }
+.brand { font-weight: 700; margin-right: 1rem; }
+.right { margin-left: auto; }
+
+button {
+  background: #0b5e3c;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+button:disabled { opacity: 0.6; cursor: default; }
+button.link { background: none; color: inherit; padding: 0; text-decoration: underline; }
+.topbar button.link { color: #fff; }
+
+input, select {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #b8c2cc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+table { width: 100%; border-collapse: collapse; background: #fff; margin: 1rem 0; }
+th, td { padding: 0.55rem 0.75rem; border-bottom: 1px solid #e3e8ee; text-align: left; }
+th { background: #eef2f6; font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #f7fafc; }
+tr.selected { background: #e3f4ec !important; }
+
+.card {
+  background: #fff;
+  border: 1px solid #e3e8ee;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+.form { display: flex; flex-direction: column; gap: 0.9rem; }
+.form label, .order-form label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; }
+
+.order-form { margin-top: 1.5rem; }
+.order-form h2 { margin-top: 0; }
+.row { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; }
+
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; }
+.summary .card { display: flex; flex-direction: column; gap: 0.3rem; }
+.summary span { color: #5b6b7a; font-size: 0.9rem; }
+.summary strong { font-size: 1.3rem; }
+
+.success { color: #0b7a3e; }
+.error { color: #b3261e; }
