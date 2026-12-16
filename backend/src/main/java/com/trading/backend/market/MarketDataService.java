@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -14,7 +15,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 /**
  * Simulated market data. Prices random-walk every 2 seconds.
- * In Phase 4 this becomes the market-data-service and publishes to Kafka.
+ * Each tick is announced as a {@link PriceTick} application event; the Kafka
+ * publisher (when enabled) turns it into a PriceUpdated message.
  */
 @Service
 public class MarketDataService {
@@ -31,8 +33,10 @@ public class MarketDataService {
         new Instrument("TSLA", "Tesla Inc.", "250.00"));
 
     private final Map<String, BigDecimal> prices = new ConcurrentHashMap<>();
+    private final ApplicationEventPublisher events;
 
-    public MarketDataService() {
+    public MarketDataService(ApplicationEventPublisher events) {
+        this.events = events;
         INSTRUMENTS.forEach(i -> prices.put(i.symbol(), new BigDecimal(i.basePrice())));
     }
 
@@ -43,6 +47,7 @@ public class MarketDataService {
             BigDecimal next = price.multiply(BigDecimal.valueOf(1 + move)).setScale(2, RoundingMode.HALF_UP);
             return next.compareTo(BigDecimal.ONE) < 0 ? BigDecimal.ONE : next;
         });
+        prices.forEach((symbol, price) -> events.publishEvent(new PriceTick(symbol, price)));
     }
 
     public List<Quote> quotes() {
