@@ -1,5 +1,5 @@
 import { FormEvent, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { api, tokenStore } from "../api";
 
 type Props = { onLogin: () => void };
@@ -61,6 +61,11 @@ export default function LoginPage({ onLogin }: Props) {
           {busy ? "Please wait..." : mode === "login" ? "Log in" : "Register"}
         </button>
       </form>
+      {mode === "login" && (
+        <p>
+          <Link to="/forgot-password">Forgot password?</Link>
+        </p>
+      )}
       <p>
         {mode === "login" ? "New here? " : "Already have an account? "}
         <button

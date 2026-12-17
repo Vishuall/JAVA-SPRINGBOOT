@@ -51,6 +51,10 @@ public class UserAccount {
     public String getFullName() { return fullName; }
     public BigDecimal getCashBalance() { return cashBalance; }
 
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
     public void debit(BigDecimal amount) {
         this.cashBalance = this.cashBalance.subtract(amount);
     }

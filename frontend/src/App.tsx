@@ -1,8 +1,10 @@
 import { useCallback, useState } from "react";
 import { BrowserRouter, Navigate, NavLink, Route, Routes } from "react-router-dom";
 import { tokenStore } from "./api";
+import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import LoginPage from "./pages/LoginPage";
 import PortfolioPage from "./pages/PortfolioPage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
 import StocksPage from "./pages/StocksPage";
 
 export default function App() {
@@ -32,6 +34,8 @@ export default function App() {
           path="/login"
           element={loggedIn ? <Navigate to="/stocks" /> : <LoginPage onLogin={() => setLoggedIn(true)} />}
         />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route
           path="/stocks"
           element={loggedIn ? <StocksPage onUnauthorized={logout} /> : <Navigate to="/login" />}

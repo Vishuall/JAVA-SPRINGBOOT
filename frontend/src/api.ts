@@ -65,7 +65,9 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     }
     throw new ApiError(res.status, message);
   }
-  return (await res.json()) as T;
+  // 202 and 204 responses have no body.
+  const text = await res.text();
+  return (text ? JSON.parse(text) : undefined) as T;
 }
 
 export const api = {
@@ -76,6 +78,15 @@ export const api = {
     request<AuthResult>("/api/auth/register", {
       method: "POST",
       body: JSON.stringify({ email, password, fullName }),
+    }),
+
+  requestPasswordReset: (email: string) =>
+    request<void>("/api/auth/password-reset/request", { method: "POST", body: JSON.stringify({ email }) }),
+
+  confirmPasswordReset: (token: string, newPassword: string) =>
+    request<void>("/api/auth/password-reset/confirm", {
+      method: "POST",
+      body: JSON.stringify({ token, newPassword }),
     }),
 
   stocks: () => request<Quote[]>("/api/stocks"),
